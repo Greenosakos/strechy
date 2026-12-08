@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- thegoat.is page 2026-12-08 -->
+<!-- thegoat.is page 2026-12-08b -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -812,6 +812,86 @@
   .share button:active, .share a:active { transform: scale(0.96); }
   .share svg { width: 15px; height: 15px; flex: none; }
   .share .done { border-color: var(--accent); color: var(--accent); }
+
+  .share .main { background: var(--accent); border-color: var(--accent); color: #fff; padding: 8px 16px; }
+  .share .main:hover { filter: brightness(1.08); }
+
+  /* share sheet and friend landing: one panel with the picture card on top */
+  .sx { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; }
+  .sx[hidden] { display: none; }
+  .sx-bg { position: absolute; inset: 0; background: rgba(8, 9, 11, 0.55); -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15); animation: sxFade 0.35s ease both; }
+  .sx-panel {
+    position: relative; width: min(540px, 100%); max-height: calc(100dvh - 40px); overflow: auto; overscroll-behavior: contain;
+    padding: 18px; border: 1px solid var(--line); border-radius: 26px; background: var(--pop); color: var(--ink);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.38); animation: sxIn 0.6s var(--spring) both;
+  }
+  :root[data-stage="video"] .sx-panel { background: #18181A; }
+  .sx-handle { display: none; width: 38px; height: 4px; margin: -4px auto 12px; border-radius: 4px; background: var(--line); }
+  .sx-x {
+    position: absolute; z-index: 2; top: 26px; right: 26px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+    border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.45); color: #fff; cursor: pointer; transition: background-color 0.2s, transform 0.3s var(--spring);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .sx-x:hover { background: rgba(0, 0, 0, 0.7); transform: rotate(90deg); }
+  .sx-card {
+    position: relative; overflow: hidden; aspect-ratio: 1200 / 630; border-radius: 16px; background: #0B0C0E;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); transform-origin: 50% 100%;
+    animation: cardIn 1s var(--spring) 0.1s both;
+  }
+  .sx-card img { display: block; width: 100%; height: 100%; }
+  .sx-card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.26) 48%, rgba(255, 255, 255, 0.05) 56%, transparent 66%);
+    transform: translateX(-130%); animation: shine 1.4s ease 0.65s both;
+  }
+  .sx h3 { margin: 18px 4px 4px; font-size: 19px; font-weight: 500; line-height: 1.3; animation: up 0.5s var(--ease) 0.25s both; }
+  .sx-sub { margin: 0 4px 16px; color: var(--muted); font-size: 14px; line-height: 1.45; animation: up 0.5s var(--ease) 0.3s both; }
+  .sx-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .sx-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 12px 4px 10px;
+    border: 1px solid var(--line); border-radius: 16px; background: transparent; color: var(--ink);
+    font: inherit; font-size: 12.5px; text-decoration: none; cursor: pointer;
+    animation: up 0.5s var(--spring) both; animation-delay: calc(0.32s + var(--i) * 45ms);
+    transition: border-color 0.2s, background-color 0.2s, transform 0.3s var(--spring);
+  }
+  .sx-btn:hover { border-color: var(--c, var(--accent)); background: var(--hover); transform: translateY(-2px); }
+  .sx-btn:active { transform: scale(0.95); }
+  .sx-btn .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c, var(--hover)); color: #fff; }
+  .sx-btn .ic svg { width: 19px; height: 19px; }
+  .sx-btn.done .ic { background: #16A34A; }
+  .sx-actions { display: flex; gap: 10px; }
+  .sx-actions button {
+    flex: 1; padding: 13px 14px; border: 1px solid var(--line); border-radius: 14px; background: transparent; color: var(--ink);
+    font: inherit; font-size: 15px; cursor: pointer; animation: up 0.5s var(--spring) both; animation-delay: calc(0.34s + var(--i) * 60ms);
+    transition: transform 0.3s var(--spring), filter 0.2s, border-color 0.2s;
+  }
+  .sx-actions button:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .sx-actions .go { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .sx-actions .go:hover { filter: brightness(1.08); }
+  .sx.closing .sx-bg { animation: sxFade 0.25s ease reverse forwards; }
+  .sx.closing .sx-panel { animation: sxOut 0.25s var(--ease) forwards; }
+  @keyframes sxFade { from { opacity: 0; } }
+  @keyframes sxIn { from { opacity: 0; transform: translateY(18px) scale(0.94); } }
+  @keyframes sxOut { to { opacity: 0; transform: translateY(12px) scale(0.97); } }
+  @keyframes cardIn { from { opacity: 0; transform: perspective(900px) rotateX(20deg) translateY(30px) scale(0.9); } }
+  @keyframes shine { to { transform: translateX(130%); } }
+  @keyframes up { from { opacity: 0; transform: translateY(10px); } }
+  @media (max-width: 559px) {
+    .sx { place-items: end center; padding: 0; }
+    .sx-panel {
+      width: 100%; max-height: 92dvh; border-radius: 26px 26px 0 0; border-bottom: 0;
+      padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px)); animation: sheetUp 0.55s var(--ease) both;
+    }
+    .sx-handle { display: block; }
+    .sx-x { top: 34px; right: 24px; }
+    .sx.closing .sx-panel { animation: sheetDown 0.28s var(--ease) forwards; }
+    .sx-actions { flex-direction: column; }
+    @keyframes sheetUp { from { transform: translateY(100%); } }
+    @keyframes sheetDown { to { transform: translateY(100%); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sx-bg, .sx-panel, .sx-card, .sx-card::after, .sx h3, .sx-sub, .sx-btn, .sx-actions button { animation: none !important; }
+  }
 
   /* few votes so far in this category */
   .early {
@@ -1885,7 +1965,7 @@
 
   /* ---------- voting ---------- */
   const LIVE = !!(CONFIG.API && CONFIG.TURNSTILE_SITEKEY);
-  const PAGE_VERSION = "2026-12-08";
+  const PAGE_VERSION = "2026-12-08b";
   console.info("thegoat.is page " + PAGE_VERSION + (LIVE ? " (live)" : " (preview)"));
   const disp = (name) => cleanTitle(name);
   const CROSS = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>';
@@ -2744,38 +2824,250 @@
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   };
   const slug = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const shareUrl = (s, name) => "https://thegoat.is/" + s.id + "?pick=" + slug(name) + "&ref=share";
   function renderShare(s, myPick, shown) {
     const box = $("#share");
     box.replaceChildren();
     box.hidden = !LIVE;
     if (!LIVE) return;
     const name = myPick || shown;
-    const url = "https://thegoat.is/" + s.id + "?pick=" + slug(name) + "&ref=share";
-    const text = myPick ? "I voted " + myPick + " as the " + s.tab + " GOAT. Who’s yours?" : "Who’s the " + s.tab + " GOAT? Vote here:";
-    const btn = (tag, icon, label, attrs) => {
-      const b = document.createElement(tag);
-      if (tag === "button") b.type = "button";
-      Object.entries(attrs || {}).forEach(([k, v]) => b.setAttribute(k, v));
-      b.innerHTML = ICON[icon];
-      b.append(label);
-      box.append(b);
-      return b;
-    };
-    if (navigator.share) {
-      btn("button", "share", "Share").addEventListener("click", () => { navigator.share({ title: "The " + s.tab + " GOAT", text, url }).catch(() => {}); });
-    }
-    btn("a", "chat", "WhatsApp", { href: "https://wa.me/?text=" + encodeURIComponent(text + " " + url), target: "_blank", rel: "noopener" });
-    if (TAP) btn("a", "chat", "Messenger", { href: "fb-messenger://share/?link=" + encodeURIComponent(url) });
-    const copy = btn("button", "link", "Copy link");
+    const main = document.createElement("button");
+    main.type = "button";
+    main.className = "main";
+    main.innerHTML = ICON.share;
+    main.append(myPick ? "Share your pick" : "Share");
+    main.addEventListener("click", () => openShare(s, name, !!myPick));
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.innerHTML = ICON.link;
+    copy.append("Copy link");
     copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(url); } catch (e) {
-        const t = document.createElement("textarea"); t.value = url; document.body.append(t); t.select();
-        try { document.execCommand("copy"); } catch (e2) { /* nothing more to try */ } t.remove();
-      }
+      await copyText(shareUrl(s, name));
       copy.lastChild.textContent = "Copied";
       copy.classList.add("done");
       setTimeout(() => { copy.lastChild.textContent = "Copy link"; copy.classList.remove("done"); }, 1800);
     });
+    box.append(main, copy);
+  }
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); } catch (e) {
+      const x = document.createElement("textarea"); x.value = t; document.body.append(x); x.select();
+      try { document.execCommand("copy"); } catch (e2) { /* nothing more to try */ } x.remove();
+    }
+  }
+
+  /* ---------- the picture card (same look as the link preview), drawn here so it can carry the name ---------- */
+  const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const cssUrl = (el, v) => { const m = /url\(["']?(data:[^"')]+)["']?\)/.exec(getComputedStyle(el).getPropertyValue(v)); return m ? m[1] : ""; };
+  async function drawCard(s, o) {
+    const W = 1200, H = 630;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    try { await Promise.all([document.fonts.load("500 120px Rubik"), document.fonts.load("500 30px Rubik")]); } catch (e) { /* system font then */ }
+    const F = (n) => "500 " + n + "px Rubik, system-ui, sans-serif";
+    g.fillStyle = "#0B0C0E";
+    g.fillRect(0, 0, W, H);
+    const poster = videoLayers[s.id] ? cssUrl(videoLayers[s.id], "--poster") : "";
+    if (poster) {
+      try {
+        const im = await loadImg(poster);
+        const k = Math.max(W / im.width, H / im.height);
+        g.drawImage(im, (W - im.width * k) / 2, (H - im.height * k) / 2, im.width * k, im.height * k);
+      } catch (e) { /* plain background */ }
+    } else {
+      [[980, 560, 600, 0.55], [140, 40, 480, 0.35]].forEach(([x, y, r, a]) => {
+        const rg = g.createRadialGradient(x, y, 0, x, y, r);
+        rg.addColorStop(0, s.color + Math.round(a * 255).toString(16).padStart(2, "0"));
+        rg.addColorStop(1, s.color + "00");
+        g.fillStyle = rg; g.fillRect(0, 0, W, H);
+      });
+    }
+    const scrim = g.createLinearGradient(0, 0, 0, H);
+    scrim.addColorStop(0, "rgba(8,9,11,0.66)"); scrim.addColorStop(0.5, "rgba(8,9,11,0.58)"); scrim.addColorStop(1, "rgba(8,9,11,0.82)");
+    g.fillStyle = scrim; g.fillRect(0, 0, W, H);
+    // logo, in white
+    try {
+      const lg = await loadImg(cssUrl($("#logo"), "--logo"));
+      const lh = 70, lw = lg.width * lh / lg.height;
+      const t = document.createElement("canvas"); t.width = lw; t.height = lh;
+      const tg = t.getContext("2d"); tg.drawImage(lg, 0, 0, lw, lh); tg.globalCompositeOperation = "source-in"; tg.fillStyle = "#fff"; tg.fillRect(0, 0, lw, lh);
+      g.drawImage(t, 56, 48);
+    } catch (e) { /* no logo */ }
+    g.textAlign = "center";
+    g.textBaseline = "alphabetic";
+    // label
+    g.font = F(28);
+    if ("letterSpacing" in g) g.letterSpacing = "4px";
+    g.fillStyle = "rgba(255,255,255,0.78)";
+    g.fillText(o.label.toUpperCase(), W / 2, 232);
+    if ("letterSpacing" in g) g.letterSpacing = "0px";
+    // the name: as big as fits, on two lines if it must
+    const name = o.name;
+    let size = 118, lines = [name];
+    g.font = F(size);
+    while (size > 64 && g.measureText(name).width > W - 140) { size -= 4; g.font = F(size); }
+    if (g.measureText(name).width > W - 140) {
+      const w = name.split(" "); const half = Math.ceil(w.length / 2);
+      lines = [w.slice(0, half).join(" "), w.slice(half).join(" ")];
+      size = 92; g.font = F(size);
+      while (size > 52 && Math.max(...lines.map((l) => g.measureText(l).width)) > W - 140) { size -= 4; g.font = F(size); }
+    }
+    g.fillStyle = "#fff";
+    g.shadowColor = "rgba(0,0,0,0.35)"; g.shadowBlur = 24;
+    const top = lines.length > 1 ? 330 : 360;
+    lines.forEach((l, k) => g.fillText(l, W / 2, top + k * size * 1.04));
+    g.shadowBlur = 0;
+    // accent line and pill
+    const yPill = lines.length > 1 ? 470 : 440;
+    if (o.pill) {
+      g.font = F(28);
+      const pw = g.measureText(o.pill).width + 52;
+      g.fillStyle = s.color;
+      g.beginPath();
+      if (g.roundRect) g.roundRect(W / 2 - pw / 2, yPill, pw, 54, 27); else g.rect(W / 2 - pw / 2, yPill, pw, 54);
+      g.fill();
+      g.fillStyle = "#fff";
+      g.fillText(o.pill, W / 2, yPill + 37);
+    }
+    g.font = F(28);
+    g.fillStyle = "rgba(255,255,255,0.72)";
+    g.fillText("thegoat.is/" + s.id, W / 2, 586);
+    return c;
+  }
+
+  /* ---------- the panel ---------- */
+  const SXI = {
+    chat: ICON.chat, link: ICON.link, share: ICON.share,
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>',
+    thumb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.3a2 2 0 0 0 2-1.7l1.4-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
+    save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
+    more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+    post: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l16-16M9 4h11v11"/></svg>',
+  };
+  let sxEl = null, sxBack = null;
+  function closeSheet() {
+    if (!sxEl || sxEl.classList.contains("closing")) return;
+    const el = sxEl;
+    el.classList.add("closing");
+    setTimeout(() => { el.remove(); if (sxEl === el) sxEl = null; }, reducedMotion ? 0 : 280);
+    document.removeEventListener("keydown", sxKey);
+    if (sxBack && sxBack.focus) sxBack.focus({ preventScroll: true });
+  }
+  function sxKey(e) { if (e.key === "Escape") closeSheet(); }
+  function openSheet(s, canvas, title, sub, body) {
+    if (sxEl) sxEl.remove();
+    sxBack = document.activeElement;
+    const el = document.createElement("div");
+    el.className = "sx";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", title);
+    el.style.setProperty("--accent", s.color);
+    const bg = document.createElement("div"); bg.className = "sx-bg";
+    const panel = document.createElement("div"); panel.className = "sx-panel";
+    const handle = document.createElement("div"); handle.className = "sx-handle";
+    const x = document.createElement("button"); x.type = "button"; x.className = "sx-x"; x.setAttribute("aria-label", "Close"); x.innerHTML = SXI.x;
+    const card = document.createElement("div"); card.className = "sx-card";
+    const img = new Image(); img.alt = title; img.src = canvas.toDataURL("image/jpeg", 0.9);
+    card.append(img);
+    const h = document.createElement("h3"); h.textContent = title;
+    const p = document.createElement("p"); p.className = "sx-sub"; p.textContent = sub;
+    panel.append(handle, x, card, h, p, body);
+    el.append(bg, panel);
+    bg.addEventListener("click", closeSheet);
+    x.addEventListener("click", closeSheet);
+    document.addEventListener("keydown", sxKey);
+    // drag the sheet down to close it on phones
+    let y0 = null;
+    panel.addEventListener("touchstart", (e) => { if (panel.scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
+    panel.addEventListener("touchmove", (e) => { if (y0 == null) return; const d = e.touches[0].clientY - y0; if (d > 0) panel.style.transform = "translateY(" + d + "px)"; }, { passive: true });
+    panel.addEventListener("touchend", (e) => {
+      if (y0 == null) return; const d = e.changedTouches[0].clientY - y0; y0 = null;
+      if (d > 90) closeSheet(); else { panel.style.transition = "transform 0.3s var(--ease)"; panel.style.transform = ""; setTimeout(() => (panel.style.transition = ""), 320); }
+    });
+    document.body.append(el);
+    sxEl = el;
+    return el;
+  }
+
+  async function openShare(s, name, mine) {
+    const row = view && view.rows.find((r) => disp(r.name) === name);
+    const pill = row && row.votes > 0 && row.rank ? "#" + row.rank + " · " + plural(row.votes, "vote") : "Who’s yours?";
+    const canvas = await drawCard(s, { label: (mine ? "My " : "The ") + s.tab + " GOAT is", name, pill });
+    const url = shareUrl(s, name);
+    const text = mine ? "I voted " + name + " as the " + s.tab + " GOAT. Who’s yours?" : "Is " + name + " the " + s.tab + " GOAT? Vote here:";
+    const grid = document.createElement("div"); grid.className = "sx-grid";
+    let i = 0;
+    const item = (label, icon, color, act, href) => {
+      const b = document.createElement(href ? "a" : "button");
+      if (href) { b.href = href; if (!/^fb-messenger:/.test(href)) { b.target = "_blank"; b.rel = "noopener"; } } else b.type = "button";
+      b.className = "sx-btn";
+      b.style.setProperty("--i", i++);
+      if (color) b.style.setProperty("--c", color);
+      const ic = document.createElement("span"); ic.className = "ic"; ic.innerHTML = SXI[icon];
+      b.append(ic, label);
+      if (act) b.addEventListener("click", (e) => act(b, e));
+      grid.append(b);
+      return b;
+    };
+    const file = () => new Promise((res) => canvas.toBlob((b) => res(new File([b], "thegoat-" + s.id + "-" + slug(name) + ".png", { type: "image/png" })), "image/png"));
+    item("WhatsApp", "chat", "#25D366", null, "https://wa.me/?text=" + encodeURIComponent(text + " " + url));
+    if (TAP) item("Messenger", "chat", "#0084FF", null, "fb-messenger://share/?link=" + encodeURIComponent(url));
+    item("X", "post", "#111111", null, "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url));
+    item("Telegram", "send", "#2AABEE", null, "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text));
+    item("Facebook", "thumb", "#1877F2", null, "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url));
+    item("Copy link", "link", s.color, async (b) => {
+      await copyText(url);
+      b.classList.add("done"); b.lastChild.textContent = "Copied";
+      setTimeout(() => { b.classList.remove("done"); b.lastChild.textContent = "Copy link"; }, 1800);
+    });
+    item("Save image", "save", "#52525B", async () => {
+      const f = await file();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+    if (navigator.share) item("More", "more", "#52525B", async () => {
+      const f = await file();
+      const data = { title: "The " + s.tab + " GOAT", text, url };
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ ...data, files: [f] });
+        else await navigator.share(data);
+      } catch (e) { /* closed */ }
+    });
+    grid.style.gridTemplateColumns = "repeat(" + (grid.children.length % 4 === 0 || grid.children.length > 6 ? 4 : 3) + ", 1fr)";
+    openSheet(s, canvas, mine ? "Share your pick" : "Share " + name,
+      "Friends get a link that opens " + s.tab + " with " + name + " ready to vote.", grid);
+  }
+
+  /* ---------- a friend's link (?pick=…&ref=share): show what they voted, vote in one tap or pick your own ---------- */
+  async function openLanding(s, name, fromFriend) {
+    const mine = voted[s.id];
+    const canvas = await drawCard(s, { label: (fromFriend ? "Your friend’s " : "The ") + s.tab + " GOAT is", name, pill: "Do you agree?" });
+    const box = document.createElement("div"); box.className = "sx-actions";
+    const btn = (label, cls, k, act) => {
+      const b = document.createElement("button"); b.type = "button"; if (cls) b.className = cls;
+      b.style.setProperty("--i", k); b.textContent = label; b.addEventListener("click", act); box.append(b); return b;
+    };
+    const fill = () => { input.value = name; beh.first = beh.first || performance.now(); beh.pf = true; send.classList.add("ready"); };
+    let title, sub, first;
+    if (mine && mine.name) {
+      title = (fromFriend ? "Your friend voted " : "") + name + (fromFriend ? " as the " + s.tab + " GOAT" : " for " + s.tab + " GOAT?");
+      sub = "You already voted " + disp(mine.name) + " this year. See how " + name + " stands.";
+      first = btn("See where " + name + " ranks", "go", 0, () => { closeSheet(); fill(); submit(); });
+      btn("Close", "", 1, closeSheet);
+    } else {
+      title = fromFriend ? "Your friend voted " + name + " as the " + s.tab + " GOAT" : "Is " + name + " the " + s.tab + " GOAT?";
+      sub = "Agree? Vote in one tap, or pick your own. One vote per device per year.";
+      first = btn("Vote " + name, "go", 0, () => { closeSheet(); fill(); submit(); });
+      btn("Pick my own", "", 1, () => {
+        closeSheet(); input.value = ""; beh.pf = false; send.classList.remove("ready");
+        setTimeout(() => input.focus({ preventScroll: true }), 300);
+      });
+    }
+    openSheet(s, canvas, title, sub, box);
+    if (finePointer) setTimeout(() => first.focus({ preventScroll: true }), 50);
   }
 
   function animateCount(el, from, to) {
@@ -3010,11 +3302,15 @@
     // ?pick=virat-kohli pre-fills the name: the visitor still sends it with Enter or the arrow
     const pick = (params.get("pick") || "").replace(/[-_+]+/g, " ").replace(/[^\p{L}\p{N} .'’]/gu, "").replace(/\s+/g, " ").trim().slice(0, 60);
     if (pick) {
-      input.value = /\p{Lu}/u.test(pick) ? pick : pick.replace(/(^|\s)\p{Ll}/gu, (c) => c.toUpperCase());
+      // the proper spelling from the starting list (Pelé, Jágr …), else capitalised words
+      const s0 = SPORTS[sport];
+      const seed = s0.players.find((x) => slug(x.name) === slug(pick));
+      const name = seed ? seed.name : /\p{Lu}/u.test(pick) ? pick : pick.replace(/(^|\s)\p{Ll}/gu, (c) => c.toUpperCase());
+      input.value = name;
       beh.first = performance.now();
       beh.pf = true;
       send.classList.add("ready");
-      if (finePointer) input.focus({ preventScroll: true });
+      setTimeout(() => openLanding(s0, name, (params.get("ref") || "") === "share"), reducedMotion ? 0 : 650);
     }
     // keep shared addresses clean: the parameters have been read
     const keep = new URLSearchParams(location.search);
